@@ -29,8 +29,18 @@ android {
         buildConfigField("String", "GEMINI_API_KEY", "\"$geminiApiKey\"")
     }
 
+    signingConfigs {
+        create("release") {
+            storeFile = file("C:/Users/visakh.v/.android/finance-suite-release.jks")
+            storePassword = "android_finance_2026"
+            keyAlias = "finance_suite"
+            keyPassword = "android_finance_2026"
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
